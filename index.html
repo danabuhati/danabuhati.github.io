@@ -4,7 +4,8 @@
 <head>
  
  <style> 
-   .box {
+
+.box_content {
   position: relative;
   border: 2px solid #B429F9;
     padding: 6px;
@@ -14,37 +15,85 @@
 
 .corner {
   position: absolute;
-  width: 16px;
-  height: 16px;
+  
+  width: 10px; /*dimensiunile pt cerculete se seteaza aici */
+  height: 10px;
+  
   background-color: #B429F9; 
   border-radius: 50%;    
 }
 
+
+/* offseturile astae de aici trebuie sa fie jumatate din marimea la cerculet ca sa fie pozitionate ok*/
 .top-left {
-  top: -8px;
-  left: -8px;
+  top: -5px;
+  left: -5px;
 }
 
 .top-right {
-  top: -8px;
-  right: -8px;
+  top: -5px;
+  right: -5px;
 }
 
 .bottom-left {
-  bottom: -8px;
-  left: -8px;
+  bottom: -5px;
+  left: -5px;
 }
 
 .bottom-right {
-  bottom: -8px;
-  right: -8px;
+  bottom: -5px;
+  right: -5px;
 }
+
+
+.box_poza {
+  position: relative;
+  width: 300px;
+  height: 200px;
+  background-color: rgba(147, 51, 234, 0.15); 
+  border: 2px solid #B429F9; 
+  margin: 60px auto;
+  padding: 6px;
+}
+.handle {
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  background-color: #a855f7; 
+  border-radius: 50%;
+  z-index: 2;
+}
+
+/* astea de aici sunt pentru celalalt tip care are culoare inauntru */
+.handle.top-left { top: -4px; left: -4px; }
+.handle.top-right { top: -4px; right: -4px; }
+.handle.bottom-left { bottom: -4px; left: -4px; }
+.handle.bottom-right { bottom: -4px; right: -4px; }
+
+
+.bracket {
+  position: absolute;
+  background-color: #a855f7;
+  z-index: 1;
+}
+
+.top-left-h, .bottom-left-h { width: 30px; height: 2px; left: -4px; }
+.top-right-h, .bottom-right-h { width: 30px; height: 2px; right: -4px; }
+
+.top-left-h, .top-right-h { top: -4px; }
+.bottom-left-h, .bottom-right-h { bottom: -4px; }
+
+.top-left-v, .top-right-v { width: 2px; height: 30px; top: -4px; }
+.bottom-left-v, .bottom-right-v { width: 2px; height: 30px; bottom: -4px; }
+
+.top-left-v, .bottom-left-v { left: -4px; }
+.top-right-v, .bottom-right-v { right: -4px; }
   </style>
  
 </head>
 <body>
 
-<div class="box">
+<div class="box_poza">
   <span class="corner top-left"></span>
   <span class="corner top-right"></span>
   <span class="corner bottom-left"></span>
@@ -54,14 +103,13 @@
 
 
 
-<div class="box">
+<div class="box_content">
   <span class="corner top-left"></span>
   <span class="corner top-right"></span>
   <span class="corner bottom-left"></span>
   <span class="corner bottom-right"></span>
   <p> Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.</p>
 </div>
-    
 
 </body>
 </html> 
