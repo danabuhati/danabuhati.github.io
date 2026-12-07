@@ -1,34 +1,38 @@
-name: Deploy to GitHub Pages
+name: Deploy static HTML to GitHub Pages
 
 on:
   push:
     branches: [ "main" ] # Change to "master" if your default branch is master
 
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+# Allow only one concurrent deployment
+concurrency:
+  group: "pages"
+  cancel-in-progress: true
+
 jobs:
-  build:
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
         uses: actions/checkout@v4
 
-      # (Optional) Add your build step here if you use a framework (like Vite, React, Jekyll, etc.)
-      # - name: Build
-      #   run: npm ci && npm run build
+      - name: Setup Pages
+        uses: actions/configure-pages@v4
 
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:
-          # Path to your built files (e.g., '_site', 'dist', or '.' if it's plain HTML)
-          path: "." 
+          # Upload your entire repository root folder where your index.html is located
+          path: '.'
 
-  deploy:
-    needs: build
-    permissions:
-      pages: write
-      id-token: write
-    runs-on: ubuntu-latest
-    environment:
-      name: github-pages
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
